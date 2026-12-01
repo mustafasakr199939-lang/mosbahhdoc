@@ -3,300 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17150f">
-  <meta name="description" content="مطعم النخبة — مذاق عربي أصيل وضيافة تليق بكم. اكتشفوا قائمتنا وأنشئوا بطاقة عضويتكم الذهبية.">
-  <title>مطعم النخبة | ضيافة بطابع ملكي</title>
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="description" content="مطعم النخبة — مائدة عربية أصيلة، مشويات على الفحم وضيافة ملكية في أجواء استثنائية.">
+  <title>مطعم النخبة | حكاية تُروى على مهل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --gold: #a87918;
-      --gold-light: #e3c36f;
-      --ink: #29251d;
-      --muted: #716b60;
-      --cream: #f8f5ed;
-      --paper: #fffdf8;
-      --line: #e8dfcd;
-      --dark: #252219;
-      --shadow: 0 16px 42px rgba(54, 43, 20, .10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: Tahoma, Arial, sans-serif;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    body.welcome-open { overflow: hidden; }
-    a { color: inherit; }
-    button, input { font: inherit; }
-
-    /* شاشة البداية مستقلة تماماً عن محتوى الموقع */
-    #welcome-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: grid;
-      place-items: center;
-      overflow-y: auto;
-      padding: 24px 18px max(24px, env(safe-area-inset-bottom));
-      color: #fff8e6;
-      text-align: center;
-      background: radial-gradient(ellipse at 50% 34%, #302819 0, #1c1a14 43%, #11110e 100%);
-      opacity: 1;
-      visibility: visible;
-      transition: background 1s ease, opacity .65s ease, visibility .65s ease;
-    }
-    #welcome-screen::before {
-      content: '';
-      position: absolute;
-      inset: 14px;
-      border: 1px solid rgba(215,180,91,.28);
-      border-radius: 4px;
-      pointer-events: none;
-    }
-    #welcome-screen.is-lit {
-      background: radial-gradient(ellipse at 50% 34%, rgba(245,193,89,.54), rgba(151,103,30,.2) 32%, #1c1a14 74%, #11110e 100%);
-    }
-    #welcome-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
-    #welcome-screen[hidden] { display: none !important; }
-    .welcome-inner { width: min(100%, 760px); position: relative; z-index: 1; padding: 18px 0; }
-    .welcome-brand { color: #e6c876; font-size: .9rem; font-weight: 800; letter-spacing: .08em; }
-    .welcome-title { margin: 6px 0 0; font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.35; color: #fff7e2; }
-    .welcome-copy { color: #d5ccba; margin: 8px 0 0; }
-    .lamp-stage { height: 310px; position: relative; display: grid; place-items: center; margin: 0 auto; }
-    .lamp-stage::after {
-      content: '';
-      position: absolute;
-      width: 270px;
-      height: 110px;
-      border-radius: 50%;
-      bottom: 8px;
-      background: #e9b64d;
-      filter: blur(58px);
-      opacity: 0;
-      transition: opacity .8s ease;
-      pointer-events: none;
-    }
-    #welcome-screen.is-lit .lamp-stage::after { opacity: .58; }
-    .lamp-svg { width: min(290px, 76vw); height: 300px; overflow: visible; position: relative; z-index: 1; }
-    .lamp-shade { fill: url(#shadeGradient); stroke: #d8b45b; stroke-width: 2; }
-    .lamp-metal { fill: url(#metalGradient); stroke: #d5ad50; stroke-width: 2; }
-    .lamp-highlight { fill: none; stroke: rgba(255,239,184,.65); stroke-width: 2; stroke-linecap: round; }
-    .lamp-bulb { fill: #4a4537; transition: fill .4s ease, filter .5s ease; }
-    #welcome-screen.is-lit .lamp-bulb { fill: #fff1b1; filter: drop-shadow(0 0 16px #ffcf5a) drop-shadow(0 0 38px #f4ba47); }
-    .lamp-glow { fill: #ffd575; opacity: 0; transition: opacity .65s ease; }
-    #welcome-screen.is-lit .lamp-glow { opacity: .2; }
-    .pull-control {
-      cursor: grab;
-      outline: none;
-      touch-action: none;
-      transform-box: view-box;
-      transform-origin: 200px 151px;
-      animation: swing 2.3s ease-in-out infinite;
-    }
-    .pull-control:active, .pull-control.is-pulling { cursor: grabbing; animation: none; }
-    .pull-control:focus-visible .cord-knob { stroke: #fff2bd; stroke-width: 4; }
-    .pull-cord { stroke: #d5b45f; stroke-width: 3; stroke-linecap: round; }
-    .cord-knob { fill: #d8b45b; stroke: #f7dda0; stroke-width: 1.5; }
-    .pull-halo { fill: none; stroke: rgba(232,199,119,.28); stroke-width: 1; }
-    @keyframes swing { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-    .welcome-hint { margin: -5px 0 14px; color: #f0d892; font-weight: 700; }
-    .welcome-hint::before { content: '↓'; display: inline-block; margin-left: 8px; animation: hint-bob 1.3s ease-in-out infinite; }
-    @keyframes hint-bob { 50% { transform: translateY(5px); } }
-    .welcome-form-wrap {
-      width: min(100%, 470px);
-      margin: 0 auto;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(18px);
-      max-height: 0;
-      overflow: hidden;
-      transition: opacity .5s ease, transform .5s ease, max-height .6s ease, visibility .5s;
-    }
-    #welcome-screen.is-lit .welcome-form-wrap { opacity: 1; visibility: visible; transform: translateY(0); max-height: 440px; }
-    .glass-card {
-      text-align: right;
-      padding: clamp(18px, 5vw, 28px);
-      border: 1px solid rgba(255,225,159,.38);
-      border-radius: 20px;
-      background: rgba(255,255,255,.09);
-      box-shadow: 0 18px 60px #0005, inset 0 1px rgba(255,255,255,.12);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-    }
-    .glass-card h2 { color: #fff2cd; margin: 0 0 4px; font-size: 1.3rem; }
-    .glass-card > p { color: #ddd4c2; margin: 0 0 14px; font-size: .9rem; }
-    .welcome-field { margin: 12px 0; }
-    .welcome-field label { display: block; margin-bottom: 5px; font-size: .9rem; font-weight: 700; }
-    .welcome-field input {
-      width: 100%; min-height: 48px; padding: 10px 13px;
-      border: 1px solid rgba(242,220,171,.38); border-radius: 10px;
-      outline: none; color: #fff9eb; background: rgba(10,9,7,.35);
-    }
-    .welcome-field input::placeholder { color: #bdb4a1; }
-    .welcome-field input:focus { border-color: #e6c876; box-shadow: 0 0 0 3px #e6c87630; }
-    .welcome-submit, .btn-gold {
-      min-height: 48px; border: 0; border-radius: 10px; padding: 11px 20px;
-      color: #251d0c; font-weight: 900; cursor: pointer;
-      background: linear-gradient(135deg,#f0d98f,#b3862d);
-      box-shadow: 0 8px 22px rgba(185,139,47,.2);
-    }
-    .welcome-submit { width: 100%; }
-    .welcome-submit:hover, .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .welcome-status { min-height: 0; color: #f4dfa8; margin: 0; font-size: .84rem; }
-
-    /* لا يظهر أي جزء من الموقع قبل التسجيل */
-    #main-content { display: none; opacity: 0; }
-    #main-content.is-visible { display: block; animation: site-appear .65s ease forwards; }
-    @keyframes site-appear { to { opacity: 1; } }
-    .topbar {
-      min-height: 68px; padding: 12px max(5%, calc((100% - 1160px)/2));
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-      background: var(--paper); border-bottom: 1px solid var(--line);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; color: var(--dark); white-space: nowrap; }
-    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 21px; }
-    .topbar nav { display: flex; gap: 25px; }
-    .topbar nav a { text-decoration: none; color: var(--muted); font-size: .94rem; }
-    .topbar nav a:hover { color: var(--gold); }
-    .hero {
-      min-height: 510px; position: relative; display: grid; place-items: center;
-      text-align: center; padding: 72px 20px; color: #fff; isolation: isolate; overflow: hidden;
-      background: linear-gradient(rgba(24,21,15,.70),rgba(24,21,15,.76)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85') center/cover;
-    }
-    .hero::after { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(226,194,117,.58); pointer-events: none; z-index: -1; }
-    .hero-content { max-width: 760px; }
-    .eyebrow { color: #f1d78f; font-weight: 700; letter-spacing: .04em; }
-    .hero h1 { margin: 12px 0; font-size: clamp(2.2rem,6vw,4.3rem); line-height: 1.25; color: #fff8e6; }
-    .hero p { color: #f1eee8; font-size: clamp(1rem,2.4vw,1.2rem); margin: 0 auto 28px; max-width: 610px; }
-    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 23px; border: 1px solid transparent; border-radius: 10px; text-decoration: none; font-weight: 800; transition: transform .2s ease, filter .2s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-light { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.10); color: white; }
-    .container { width: min(1120px,90%); margin: 0 auto; padding: 66px 0; }
-    .section-heading { text-align: center; margin-bottom: 32px; }
-    .section-heading .eyebrow { color: var(--gold); }
-    .section-heading h2 { font-size: clamp(1.7rem,4vw,2.5rem); margin: 5px 0; color: var(--dark); }
-    .section-heading p { color: var(--muted); margin: 0; }
-
-    .member-welcome { background: linear-gradient(135deg,#f3ead4,#fffdf8 55%,#eee1c0); border-bottom: 1px solid #dfcfaa; padding: 34px 5%; }
-    .member-welcome-inner { width: min(100%,1120px); margin: auto; display: grid; grid-template-columns: 1fr minmax(270px,420px); align-items: center; gap: 32px; }
-    .member-intro .eyebrow { color: var(--gold); }
-    .member-intro h2 { margin: 5px 0; font-size: clamp(1.5rem,3vw,2.2rem); }
-    .member-intro p { margin: 0; color: var(--muted); }
-    .member-card {
-      min-height: 205px; width: 100%; padding: 20px; border: 2px solid #e4c66e; border-radius: 19px;
-      color: #fff6d8; background: radial-gradient(ellipse at 80% 10%,#59431c,#262115 54%,#171610);
-      box-shadow: 0 16px 35px rgba(45,34,11,.2); display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; overflow: hidden;
-    }
-    .member-card::before { content: '✦'; position: absolute; left: 40%; top: -55px; font-size: 210px; color: #ffffff09; pointer-events: none; }
-    .card-head,.card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; position: relative; }
-    .card-brand { font-weight: 900; color: #e8cb7d; }
-    .card-tier { color: #281f0d; background: linear-gradient(135deg,#f0d98f,#b58b35); border-radius: 5px; padding: 2px 9px; font-size: .75rem; font-weight: 900; }
-    .member-name { font-size: 1.25rem; font-weight: 800; margin: 15px 0 2px; position: relative; overflow-wrap: anywhere; }
-    .member-number { color: #e3d6b3; font-size: .83rem; position: relative; }
-    .qr-box { background: #fff; padding: 5px; border-radius: 7px; width: 76px; height: 76px; display: grid; place-items: center; flex: 0 0 76px; }
-    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
-    .qr-placeholder { color: #6b5b37; text-align: center; font-size: .65rem; line-height: 1.35; }
-    .card-bottom small { color: #e7d49e; }
-
-    .menu-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
-    .menu-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 18px rgba(54,43,20,.04); transition: transform .25s ease,box-shadow .25s ease; }
-    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .menu-photo { height: 210px; position: relative; background: #e9e1d1; overflow: hidden; }
-    .menu-photo img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-    .menu-card:hover .menu-photo img { transform: scale(1.075); }
-    .price { position: absolute; bottom: 12px; right: 12px; border-radius: 30px; background: var(--paper); padding: 5px 13px; color: #76520e; font-weight: 900; box-shadow: 0 3px 12px #0002; }
-    .menu-copy { padding: 17px 18px 20px; }
-    .menu-copy h3 { margin: 0 0 4px; font-size: 1.15rem; }
-    .menu-copy p { margin: 0; color: var(--muted); font-size: .91rem; min-height: 48px; }
-    .dish-order { display: inline-flex; margin-top: 13px; padding: 8px 14px; border-radius: 8px; background: #16794a; color: #fff; text-decoration: none; font-weight: 800; font-size: .88rem; }
-    .dish-order:hover { background: #11663d; }
-    .about { background: var(--dark); color: #f7f0df; }
-    .about-inner { width: min(1120px,90%); margin: auto; padding: 35px 0; display: flex; justify-content: space-between; align-items: center; gap: 22px; }
-    .about p { color: #ded6c4; margin: 4px 0 0; }
-    footer { padding: 19px 5%; text-align: center; color: var(--muted); font-size: .88rem; background: var(--paper); }
-    .floating-bar { position: fixed; z-index: 10; bottom: max(12px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(440px,calc(100% - 28px)); display: flex; gap: 9px; padding: 7px; border: 1px solid #ffffff3b; border-radius: 45px; background: #211f1aeF; box-shadow: 0 8px 28px #0003; }
-    .floating-bar a { flex: 1; padding: 10px 12px; border-radius: 40px; text-align: center; text-decoration: none; color: #fff8e5; font-size: .91rem; font-weight: 800; }
-    .floating-bar .whatsapp { background: #16794a; }
-    .floating-bar .call { background: #a87918; color: #fff; }
-    :focus-visible { outline: 3px solid #c59b3c; outline-offset: 3px; }
-    @media (max-width: 800px) {
-      .menu-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .member-welcome-inner { grid-template-columns: 1fr; }
-      .member-card { max-width: 480px; }
-      .topbar nav { gap: 12px; }
-    }
-    @media (max-width: 560px) {
-      #welcome-screen { padding: 24px 18px max(24px,env(safe-area-inset-bottom)); }
-      #welcome-screen::before { inset: 8px; }
-      .lamp-stage { height: 265px; }
-      .lamp-svg { height: 260px; }
-      .welcome-copy { font-size: .9rem; }
-      .topbar { padding: 10px 5%; gap: 8px; flex-wrap: wrap; }
-      .topbar nav { gap: 10px; }
-      .topbar nav a { font-size: .82rem; }
-      .topbar nav a:first-child { display: none; }
-      .topbar > .btn { padding: 9px 11px; font-size: .82rem; }
-      .hero { min-height: 470px; }
-      .container { padding: 48px 0; }
-      .menu-grid { grid-template-columns: 1fr; gap: 16px; }
-      .menu-photo { height: 220px; }
-      .about-inner { align-items: flex-start; flex-direction: column; }
-      .member-welcome { padding: 28px 5%; }
-      .floating-bar a { font-size: .84rem; padding: 9px 8px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
+    :root{color-scheme:dark;--black:#0b0a09;--bronze:#161310;--panel:#1b1814;--gold:#d4af37;--gold-light:#f0d98f;--cream:#f2ead8;--muted:#a9a092;--line:#393127;--green:#238454;--serif:'Amiri',Georgia,serif;--sans:'Cairo',Tahoma,sans-serif;--wrap:min(1180px,90%)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--black);color:var(--cream);font-family:var(--sans);line-height:1.85;overflow-x:hidden}body.welcome-open{overflow:hidden}a{color:inherit}button,input,select{font:inherit}button{color:inherit}img{max-width:100%}::selection{background:var(--gold);color:var(--black)}
+    .serif,h1,h2,h3{font-family:var(--serif);font-weight:700}.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:.77rem;letter-spacing:.14em;font-weight:700}.eyebrow:before{content:'';width:28px;height:1px;background:currentColor}.eyebrow:after{content:'';width:28px;height:1px;background:currentColor}.section{width:var(--wrap);margin:auto;padding:108px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 46px}.section-head h2{font-size:clamp(2.3rem,5vw,4rem);line-height:1.2;margin:13px 0}.section-head p{color:var(--muted);margin:0}.gold-text{color:var(--gold)}
+    /* بوابة المصباح */
+    #welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow-y:auto;padding:26px 18px max(26px,env(safe-area-inset-bottom));text-align:center;color:#fff7e6;background:radial-gradient(ellipse at 50% 34%,#302619 0,#1b1812 44%,#0b0a09 100%);transition:background 1s ease,opacity .7s ease,visibility .7s ease}#welcome-screen:before{content:'';position:fixed;inset:14px;border:1px solid #d4af3745;pointer-events:none}#welcome-screen.is-lit{background:radial-gradient(ellipse at 50% 34%,#c38b385c 0,#76501d30 35%,#17130e 75%,#0b0a09 100%)}#welcome-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}#welcome-screen[hidden]{display:none!important}.welcome-inner{width:min(100%,760px);position:relative;z-index:1;padding:20px 0}.welcome-brand{color:var(--gold-light);font-size:.85rem;font-weight:800;letter-spacing:.18em}.welcome-title{font-size:clamp(2rem,6vw,3.8rem);line-height:1.25;color:#fff8e8;margin:5px 0}.welcome-copy{color:#c7bcaa;margin:0}.lamp-stage{height:300px;position:relative;display:grid;place-items:center;margin:auto}.lamp-stage:after{content:'';position:absolute;width:300px;height:120px;bottom:0;background:#e9b64d;filter:blur(65px);opacity:0;transition:opacity .8s;pointer-events:none}#welcome-screen.is-lit .lamp-stage:after{opacity:.55}.lamp-svg{width:min(270px,72vw);height:290px;position:relative;z-index:1;overflow:visible}.lamp-shade{fill:url(#shadeGradient);stroke:#d8b45b;stroke-width:2}.lamp-metal{fill:url(#metalGradient);stroke:#d5ad50;stroke-width:2}.lamp-highlight{fill:none;stroke:#ffefb8a6;stroke-width:2;stroke-linecap:round}.lamp-bulb{fill:#4a4537;transition:fill .4s,filter .5s}#welcome-screen.is-lit .lamp-bulb{fill:#fff1b1;filter:drop-shadow(0 0 16px #ffcf5a) drop-shadow(0 0 38px #f4ba47)}.lamp-glow{fill:#ffd575;opacity:0;transition:opacity .65s}#welcome-screen.is-lit .lamp-glow{opacity:.22}.pull-control{cursor:grab;outline:none;touch-action:none;transform-box:view-box;transform-origin:200px 151px;animation:swing 2.4s ease-in-out infinite}.pull-control:active,.pull-control.is-pulling{cursor:grabbing;animation:none}.pull-control:focus-visible .cord-knob{stroke:#fff2bd;stroke-width:4}.pull-cord{stroke:#d5b45f;stroke-width:3;stroke-linecap:round}.cord-knob{fill:#d8b45b;stroke:#f7dda0;stroke-width:1.5;filter:drop-shadow(0 0 8px #f2cd72)}.pull-halo{fill:none;stroke:#e8c77747;stroke-width:1}@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}.welcome-hint{margin:-7px 0 15px;color:#f0d892;font-weight:700}.welcome-form-wrap{width:min(100%,460px);margin:auto;opacity:0;visibility:hidden;transform:translateY(16px);max-height:0;overflow:hidden;transition:opacity .45s,transform .45s,max-height .55s,visibility .45s}#welcome-screen.is-lit .welcome-form-wrap{opacity:1;visibility:visible;transform:none;max-height:440px}.glass-card{text-align:right;padding:clamp(18px,5vw,28px);border:1px solid #ffe19f61;border-radius:20px;background:#ffffff12;box-shadow:0 18px 60px #0007,inset 0 1px #ffffff20;backdrop-filter:blur(16px)}.glass-card h2{color:#fff2cd;margin:0;font:700 1.65rem var(--serif)}.glass-card>p{color:#ddd4c2;margin:0 0 14px;font-size:.88rem}.welcome-field{margin:11px 0}.welcome-field label{display:block;margin-bottom:4px;font-size:.88rem;font-weight:700}.welcome-field input{width:100%;min-height:47px;padding:9px 13px;border:1px solid #f2dcab61;border-radius:9px;color:#fff9eb;background:#0a090759;outline:none}.welcome-field input::placeholder{color:#bdb4a1}.welcome-field input:focus{border-color:var(--gold-light);box-shadow:0 0 0 3px #e6c87630}.welcome-submit,.btn-gold{min-height:48px;border:1px solid #efcf7a;border-radius:3px;padding:10px 22px;color:#21190a;font-weight:800;cursor:pointer;background:linear-gradient(130deg,#f3dfa1,#bd9336);box-shadow:0 8px 22px #b98b2f33;transition:transform .25s,filter .25s}.welcome-submit{width:100%}.welcome-submit:hover,.btn-gold:hover{transform:translateY(-2px);filter:brightness(1.07)}.welcome-status{min-height:0;color:#f4dfa8;margin:0;font-size:.82rem}
+    #main-content{display:none;opacity:0}#main-content.is-visible{display:block;animation:appear .7s ease forwards}@keyframes appear{to{opacity:1}}
+    /* واجهة تحريرية داكنة */
+    .topbar{position:sticky;top:0;z-index:100;min-height:76px;padding:10px max(5%,calc((100% - 1300px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;background:#11100edb;border-bottom:1px solid #d4af3726;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;white-space:nowrap}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font:700 1.5rem var(--serif)}.brand-copy{display:grid;line-height:1.3}.brand-copy strong{font:700 1.2rem var(--serif);color:var(--cream)}.brand-copy small{color:var(--muted);font-size:.63rem;letter-spacing:.09em}.topbar nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,25px)}.topbar nav a{color:#d8d0c0;text-decoration:none;font-size:.76rem;white-space:nowrap;transition:color .2s}.topbar nav a:hover{color:var(--gold)}.topbar .btn-gold{min-height:40px;padding:7px 15px;font-size:.79rem;white-space:nowrap}
+    .hero{min-height:min(790px,calc(100vh - 76px));position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#15120e}.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0b0a09e8 0%,#0b0a09a8 42%,#0b0a0970 100%),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=90') center 55%/cover;animation:kenburns 24s ease-in-out infinite alternate}.hero:after{content:'';position:absolute;inset:18px;z-index:-1;border:1px solid #d4af3750;pointer-events:none}@keyframes kenburns{to{transform:scale(1.07)}}.hero-content{width:var(--wrap);margin:auto;padding:110px 0 125px;max-width:none}.hero-content-inner{max-width:700px}.hero .eyebrow{color:var(--gold-light)}.hero h1{font-size:clamp(3.2rem,8vw,7.3rem);line-height:1.03;color:#fff9ed;margin:22px 0}.hero h1 span{color:var(--gold-light);font-style:italic}.hero p{color:#ded6c9;font-size:1.04rem;max-width:570px;margin:0 0 28px}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:49px;padding:11px 23px;text-decoration:none;font-weight:700;border:1px solid transparent;transition:all .25s}.btn:hover{transform:translateY(-2px)}.btn-outline{border-color:#e8d8ae80;color:#fff;background:#ffffff08}.hero-note{margin-top:42px;color:#b8ae9d;font-size:.76rem;letter-spacing:.06em}.hero-note span{color:var(--gold);padding:0 8px}
+    /* بطاقة العضوية */
+    .member-welcome{background:linear-gradient(110deg,#16120c,#211b10 55%,#14110c);border-block:1px solid #d4af3730;padding:52px 5%}.member-welcome-inner{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:1fr minmax(300px,470px);align-items:center;gap:55px}.member-intro .eyebrow{color:var(--gold)}.member-intro h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.25;margin:12px 0}.member-intro p{color:var(--muted);max-width:490px;margin:0 0 20px}.member-meta{display:flex;gap:20px;flex-wrap:wrap;color:#d4c8b0;font-size:.83rem}.member-meta span:before{content:'✦';color:var(--gold);margin-left:7px}.member-card{min-height:230px;padding:23px;border:1px solid #e5c46d;border-radius:14px;color:#fff6d8;background:radial-gradient(ellipse at 80% 10%,#59431c,#262115 54%,#171610);box-shadow:0 20px 55px #0007;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.member-card:before{content:'✦';position:absolute;left:36%;top:-85px;font-size:280px;color:#ffffff08;pointer-events:none}.member-card:after{content:'';position:absolute;inset:8px;border:1px solid #e8cb7d29;border-radius:9px;pointer-events:none}.card-head,.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;position:relative;z-index:1}.card-brand{font:700 1.1rem var(--serif);color:#e8cb7d}.card-tier{color:#281f0d;background:linear-gradient(135deg,#f0d98f,#b58b35);border-radius:2px;padding:2px 10px;font-size:.7rem;font-weight:800}.member-name{font:700 1.55rem var(--serif);margin:12px 0 0;position:relative;overflow-wrap:anywhere}.member-number{color:#e3d6b3;font-size:.77rem;position:relative;letter-spacing:.08em}.card-bottom small{color:#e7d49e;font-size:.73rem}.qr-box{background:#fff;padding:5px;border-radius:4px;width:75px;height:75px;display:grid;place-items:center;flex:0 0 75px}.qr-box img{width:100%;height:100%;object-fit:contain}.qr-placeholder{color:#6b5b37;text-align:center;font-size:.61rem;line-height:1.35}.save-card{margin-top:14px;border:0;border-bottom:1px solid #d4af37;color:var(--gold-light);background:none;padding:5px 0;cursor:pointer;font-size:.82rem}
+    /* الحكاية */
+    .story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%;}.story-image{position:relative;height:580px;overflow:hidden}.story-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.75);transition:transform 1.2s}.story-image:hover img{transform:scale(1.045)}.story-image:after{content:'';position:absolute;inset:14px;border:1px solid #d4af3775;pointer-events:none}.story-copy .eyebrow{margin-bottom:10px}.story-copy h2{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.1;margin:8px 0 20px}.story-copy p{color:var(--muted);margin:0 0 15px}.story-quote{font:italic 1.25rem var(--serif);color:var(--gold-light);border-right:1px solid var(--gold);padding-right:17px;margin:25px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}.stat strong{display:block;color:var(--gold);font:700 1.8rem var(--serif)}.stat span{font-size:.7rem;color:var(--muted)}
+    /* المنيو */
+    .menu-section{background:linear-gradient(180deg,#100f0d,#15120e 55%,#100f0d);width:100%;padding-inline:max(5%,calc((100% - 1180px)/2))}.menu-section .section-head{max-width:680px}.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:0 auto 35px}.filter-btn{border:1px solid #473d2d;border-radius:30px;padding:8px 17px;color:#c9c0b1;background:transparent;cursor:pointer;font-size:.79rem;transition:all .2s}.filter-btn:hover,.filter-btn.is-active{color:#17120a;border-color:var(--gold);background:var(--gold)}.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.menu-card{background:#171512;border:1px solid #332d25;overflow:hidden;transition:transform .35s,border-color .35s}.menu-card:hover{transform:translateY(-6px);border-color:#a88736}.menu-card[hidden]{display:none}.menu-photo{height:245px;position:relative;background:#211e18;overflow:hidden}.menu-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:brightness(.83) saturate(.82);transition:transform 1.1s,filter .5s}.menu-card:hover .menu-photo img{transform:scale(1.07);filter:brightness(1) saturate(.95)}.menu-tag{position:absolute;top:14px;right:14px;background:#0b0a09d9;border:1px solid #d4af3780;padding:3px 10px;color:var(--gold-light);font-size:.68rem}.menu-copy{padding:18px 20px 20px}.menu-copy h3{margin:0 0 5px;font-size:1.45rem}.menu-copy p{margin:0;color:var(--muted);font-size:.83rem;min-height:54px}.menu-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid #342e25}.price{color:var(--gold-light);font-weight:800;white-space:nowrap}.price small{font-size:.62rem;color:var(--muted);font-weight:500}.dish-order{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#f4e5bb;font-size:.77rem;border-bottom:1px solid #d4af37;padding:3px 0}.dish-order:hover{color:var(--gold)}
+    /* المعرض */
+    .gallery{width:var(--wrap);margin:auto;padding:100px 0}.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr;grid-template-rows:250px 250px;gap:14px}.gallery-item{position:relative;overflow:hidden;background:#201b15}.gallery-item:first-child{grid-row:span 2}.gallery-item:nth-child(4){grid-column:2/4}.gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.7);transition:transform .9s,filter .5s}.gallery-item:hover img{transform:scale(1.06);filter:brightness(.95) saturate(.9)}.gallery-item figcaption{position:absolute;bottom:0;right:0;left:0;padding:30px 18px 14px;color:#fff;background:linear-gradient(transparent,#090806c9);font:700 1.2rem var(--serif)}.gallery-item{margin:0}
+    /* الحجز */
+    .reservation-section{width:100%;padding:95px 5%;background:linear-gradient(90deg,#17130d,#211b11 50%,#17130d);border-block:1px solid #d4af372b}.reservation{width:min(1020px,100%);margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.reservation-copy h2{font-size:clamp(2.5rem,5vw,4.1rem);line-height:1.1;margin:12px 0}.reservation-copy p{color:var(--muted)}.reservation-note{color:var(--gold-light);font-size:.8rem;margin-top:22px}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:27px;background:#0f0e0c;border:1px solid #4b3b20}.form-field label{display:block;color:#d7cdbb;font-size:.78rem;margin-bottom:6px}.form-field input,.form-field select{width:100%;min-height:48px;padding:9px 12px;border:1px solid #443b2d;border-radius:0;color:var(--cream);background:#171512;outline:none}.form-field input:focus,.form-field select:focus{border-color:var(--gold)}.form-field select option{background:#171512}.booking-form .full{grid-column:1/-1}.booking-form button{width:100%}
+    /* آراء الضيوف والمكان */
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.review{padding:25px;border:1px solid #383127;background:#14120f}.stars{color:var(--gold);letter-spacing:.15em}.review blockquote{margin:14px 0 18px;color:#d4cbbb;font:1.2rem/1.65 var(--serif)}.review cite{font-style:normal;color:var(--muted);font-size:.76rem}.location{background:#12110f;border-top:1px solid #30291e}.location-inner{width:var(--wrap);margin:auto;padding:62px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px}.location h2{font:700 2rem var(--serif);margin:0 0 5px}.location p{color:var(--muted);margin:4px 0}.location-actions{display:flex;gap:12px;flex-wrap:wrap}.location .btn-outline{border-color:#66552e}.site-footer{padding:22px 5% 90px;border-top:1px solid #29251f;text-align:center;color:#847c70;font-size:.74rem}.footer-brand{font:700 1.5rem var(--serif);color:var(--gold);margin-bottom:5px}.floating-bar{position:fixed;z-index:90;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(430px,calc(100% - 28px));display:flex;gap:9px;padding:7px;border:1px solid #ffffff20;border-radius:40px;background:#11100ee8;box-shadow:0 10px 35px #0008;backdrop-filter:blur(14px)}.floating-bar a{flex:1;padding:8px 12px;border-radius:30px;text-align:center;text-decoration:none;color:#fff;font-size:.83rem;font-weight:700}.floating-bar .whatsapp{background:#16794a}.floating-bar .call{background:#a87918}.floating-bar a:hover{filter:brightness(1.1)}:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+    @media(max-width:1000px){.topbar nav{gap:10px}.topbar nav a{font-size:.68rem}.topbar>.btn-gold{display:none}.story{gap:5%}.story-image{height:500px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.section{padding:76px 0}.topbar{padding:9px 5%;flex-wrap:wrap}.topbar nav{order:3;width:100%;overflow-x:auto;padding:4px 0 7px;justify-content:flex-start}.topbar nav a{font-size:.73rem}.hero{min-height:640px}.hero-content{padding:85px 0 100px}.member-welcome-inner{grid-template-columns:1fr;gap:26px}.member-card{max-width:510px}.story{grid-template-columns:1fr;gap:35px}.story-image{height:410px;order:2}.story-copy{order:1}.gallery{padding:75px 0}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:250px 210px 210px}.gallery-item:first-child{grid-row:span 2}.gallery-item:nth-child(4){grid-column:auto}.reservation{grid-template-columns:1fr;gap:25px}.reviews-grid{grid-template-columns:1fr}.review{padding:22px}.location-inner{grid-template-columns:1fr}.menu-section{padding-inline:5%}}
+    @media(max-width:520px){.welcome-inner{padding:12px 0}.welcome-title{font-size:1.85rem}.lamp-stage{height:250px}.lamp-svg{height:245px}.welcome-copy{font-size:.86rem}#welcome-screen:before{inset:8px}.hero{min-height:570px}.hero h1{font-size:3.35rem}.hero p{font-size:.9rem}.hero-note{margin-top:27px}.member-welcome{padding:35px 5%}.member-card{min-height:210px;padding:17px}.stats{gap:5px}.stat strong{font-size:1.45rem}.stat span{font-size:.62rem}.menu-grid{grid-template-columns:1fr;gap:16px}.menu-photo{height:235px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 170px 170px;gap:9px}.gallery-item figcaption{font-size:1rem;padding:25px 12px 10px}.booking-form{grid-template-columns:1fr;padding:18px}.booking-form .full{grid-column:auto}.reservation-section{padding:70px 5%}.location-actions .btn{flex:1}.floating-bar a{font-size:.75rem;padding:8px 7px}.site-footer{padding-bottom:85px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body class="welcome-open">
   <section id="welcome-screen" aria-labelledby="welcomeTitle">
     <div class="welcome-inner">
-      <div class="welcome-brand">✦ مطعم النخبة ✦</div>
-      <h1 class="welcome-title" id="welcomeTitle">أهلاً بكم في عالم من الفخامة</h1>
-      <p class="welcome-copy">لحظة واحدة تفصل بينكم وبين ضيافة لا تُنسى</p>
+      <div class="welcome-brand">✦ &nbsp; مطعم النخبة &nbsp; ✦</div>
+      <h1 class="welcome-title" id="welcomeTitle">هنا تبدأ الحكا��ة</h1>
+      <p class="welcome-copy">اسحبوا الحبل… ودعوا دفء الضيافة يرحّب بكم</p>
       <div class="lamp-stage">
         <svg class="lamp-svg" viewBox="0 0 400 400" role="img" aria-labelledby="lampTitle lampDescription">
-          <title id="lampTitle">أباجورة النخبة</title>
-          <desc id="lampDescription">أباجورة كلاسيكية يتدلى منها حبل تفاعلي لإضاءة الشاشة</desc>
+          <title id="lampTitle">أباجورة النخبة</title><desc id="lampDescription">أباجورة كلاسيكية يتدلى منها حبل تفاعلي لإضاءة المكان</desc>
           <defs>
             <linearGradient id="shadeGradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#55472b"/><stop offset=".5" stop-color="#30291c"/><stop offset="1" stop-color="#1d1b16"/></linearGradient>
             <linearGradient id="metalGradient" x1="0" x2="1"><stop offset="0" stop-color="#806225"/><stop offset=".48" stop-color="#e1c46e"/><stop offset="1" stop-color="#76551c"/></linearGradient>
             <radialGradient id="lampGlow"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#ffd575" stop-opacity="0"/></radialGradient>
           </defs>
           <ellipse class="lamp-glow" cx="200" cy="208" rx="115" ry="125" fill="url(#lampGlow)"/>
-          <path class="lamp-shade" d="M132 45 Q200 18 268 45 L302 140 Q200 168 98 140 Z"/>
-          <path class="lamp-highlight" d="M139 52 Q200 32 261 52 M111 135 Q200 158 289 135"/>
-          <path class="lamp-metal" d="M98 140 Q200 166 302 140 L294 151 Q200 178 106 151 Z"/>
-          <path class="lamp-bulb" d="M178 157 Q178 142 200 142 Q222 142 222 157 L216 171 L184 171 Z"/>
-          <path class="lamp-metal" d="M187 171 L213 171 L220 184 L180 184 Z"/>
-          <path class="lamp-metal" d="M194 184 L206 184 L211 279 L189 279 Z"/>
-          <ellipse class="lamp-metal" cx="200" cy="284" rx="28" ry="8"/>
-          <path class="lamp-metal" d="M193 288 L207 288 L214 326 L186 326 Z"/>
-          <path class="lamp-metal" d="M186 326 Q200 337 214 326 L235 346 Q200 357 165 346 Z"/>
-          <ellipse class="lamp-metal" cx="200" cy="348" rx="41" ry="8"/>
-          <g class="pull-control" id="pullControl" role="button" tabindex="0" aria-label="اسحب حبل الأباجورة لإضاءة المكان" aria-describedby="pullHint">
-            <line class="pull-cord" id="pullCord" x1="200" y1="151" x2="200" y2="226"/>
-            <circle class="pull-halo" cx="200" cy="235" r="17"/>
-            <circle class="cord-knob" id="cordKnob" cx="200" cy="235" r="9"/>
-          </g>
+          <path class="lamp-shade" d="M132 45 Q200 18 268 45 L302 140 Q200 168 98 140 Z"/><path class="lamp-highlight" d="M139 52 Q200 32 261 52 M111 135 Q200 158 289 135"/>
+          <path class="lamp-metal" d="M98 140 Q200 166 302 140 L294 151 Q200 178 106 151 Z"/><path class="lamp-bulb" d="M178 157 Q178 142 200 142 Q222 142 222 157 L216 171 L184 171 Z"/>
+          <path class="lamp-metal" d="M187 171 L213 171 L220 184 L180 184 Z"/><path class="lamp-metal" d="M194 184 L206 184 L211 279 L189 279 Z"/><ellipse class="lamp-metal" cx="200" cy="284" rx="28" ry="8"/>
+          <path class="lamp-metal" d="M193 288 L207 288 L214 326 L186 326 Z"/><path class="lamp-metal" d="M186 326 Q200 337 214 326 L235 346 Q200 357 165 346 Z"/><ellipse class="lamp-metal" cx="200" cy="348" rx="41" ry="8"/>
+          <g class="pull-control" id="pullControl" role="button" tabindex="0" aria-label="اسحب حبل الأباجورة لإضاءة المكان" aria-describedby="pullHint"><line class="pull-cord" id="pullCord" x1="200" y1="151" x2="200" y2="226"/><circle class="pull-halo" cx="200" cy="235" r="17"/><circle class="cord-knob" id="cordKnob" cx="200" cy="235" r="9"/></g>
         </svg>
       </div>
-      <p class="welcome-hint" id="pullHint">المس أو اسحب حبل الأباجورة لإضاءة المكان</p>
+      <p class="welcome-hint" id="pullHint">المسوا أو اسحبوا الحبل لفتح الباب</p>
       <div class="welcome-form-wrap" id="welcomeFormWrap" aria-hidden="true">
         <form class="glass-card" id="welcomeForm">
-          <h2>بطاقتكم الذهبية بانتظاركم</h2>
-          <p>أدخلوا بياناتكم لاستخراج بطاقة العضوية والدخول.</p>
-          <div class="welcome-field"><label for="welcomeName">الاسم بالكامل</label><input id="welcomeName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="اكتبوا الاسم بالكامل" required></div>
-          <div class="welcome-field"><label for="welcomePhone">رقم الواتساب</label><input id="welcomePhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="مثال: 01000000000" required></div>
-          <button class="welcome-submit" type="submit">استخراج كارت الـ VIP والدخول</button>
-          <p class="welcome-status" id="welcomeStatus" role="status" aria-live="polite"></p>
+          <h2>بطاقتكم الذهبية بانتظاركم</h2><p>سجّلوا بياناتكم لنجهز بطاقة عضويتكم الخاصة.</p>
+          <div class="welcome-field"><label for="welcomeName">الاسم بالكامل</label><input id="welcomeName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="اكتبوا الاسم كما تحبون ظهوره" required></div>
+          <div class="welcome-field"><label for="welcomePhone">رقم الواتساب</label><input id="welcomePhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="مثال: 01012345678" required></div>
+          <button class="welcome-submit" type="submit">تفعيل العضوية والدخول</button><p class="welcome-status" id="welcomeStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -304,164 +73,50 @@
 
   <div id="main-content" aria-hidden="true" inert>
     <header class="topbar">
-      <a class="brand" href="#الرئيسية" aria-label="مطعم النخبة، الصفح�� الرئيسية"><span class="brand-mark" aria-hidden="true">ن</span><span>مطعم النخبة</span></a>
-      <nav aria-label="القائمة الرئيسية"><a href="#الرئيسية">الرئيسية</a><a href="#القائمة">قائمة الطعام</a><a href="#العضوية">عضويتكم</a><a href="#تواصل">تواصلوا معنا</a></nav>
-      <a class="btn btn-gold" href="#القائمة">اكتشفوا قائمتنا</a>
+      <a class="brand" href="#الرئيسية" aria-label="مطعم النخبة، الصفحة الرئيسية"><span class="brand-mark" aria-hidden="true">ن</span><span class="brand-copy"><strong>مطعم النخبة</strong><small>ضيافة بطابع ملكي</small></span></a>
+      <nav aria-label="القائمة الرئيسية"><a href="#العضوية">كارتك VIP</a><a href="#حكايتنا">حكايتنا</a><a href="#المنيو">المنيو</a><a href="#الأجواء">الأجواء والضيافة</a><a href="#آراء-الضيوف">آراء الضيوف</a><a href="#الموقع">الموقع والمواعيد</a></nav>
+      <a class="btn-gold" href="#الحجز">احجزوا طاولتكم</a>
     </header>
-
     <main>
-      <section class="member-welcome" id="العضوية" aria-label="بطاقة عضوية النخبة">
-        <div class="member-welcome-inner">
-          <div class="member-intro"><span class="eyebrow">أهلاً بكم في عائلة النخبة</span><h2>عضويتكم الذهبية</h2><p>بطاقتكم الرقمية جاهزة — نتمنى لكم تجربة تليق بكم.</p></div>
-          <div class="member-card" id="memberCard" aria-label="بطاقة عضوية النخبة الذهبية">
-            <div class="card-head"><span class="card-brand">مطعم النخبة</span><span class="card-tier">عضوية ذهبية</span></div>
-            <div><div class="member-name" id="displayName">اسم العضو</div><div class="member-number" id="displayNumber">رقم العضوية</div></div>
-            <div class="card-bottom"><small>ضيافة تليق بكم</small><div class="qr-box" id="qrBox" aria-label="رمز البطاقة"><span class="qr-placeholder">رمز العضوية</span></div></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="hero" id="الرئيسية">
-        <div class="hero-content">
-          <span class="eyebrow">أصالة المذاق • فخامة الضيافة</span>
-          <h1>حكاية من النكهات<br>تُروى على مائدتكم</h1>
-          <p>أشهى الأطباق ��لعربية تُحضّر بحب ومكونات مختارة، لتعيشوا تجربة ضيافة لا تُنسى.</p>
-          <div class="actions">
-            <a class="btn btn-gold" href="#القائمة">اكتشفوا قائمتنا</a>
-            <a class="btn btn-light" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%A7%D9%88%D9%84%D8%A9" target="_blank" rel="noopener">احجزوا طاولتكم</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="container" id="القائمة">
-        <div class="section-heading"><span class="eyebrow">مختارات الشيف</span><h2>من قائمتنا إلى مائدتكم</h2><p>نكهات أصيلة ومكونات طازجة، أُعدّت بكل عناية.</p></div>
+      <section class="hero" id="الرئيسية"><div class="hero-content"><div class="hero-content-inner"><span class="eyebrow">مائدة عربية • روح معاصرة</span><h1>حكاية تُروى<br><span>على مهل.</span></h1><p>من وهج الفحم إلى دفء المجلس؛ نعتني بكل تفصيلة لتصبح زيارتكم ذكرى تستحق أن تُعاد.</p><div class="actions"><a class="btn btn-gold" href="#المنيو">اكتشفوا المنيو <span aria-hidden="true">←</span></a><a class="btn btn-outline" href="#الحجز">احجزوا تجربتكم</a></div><div class="hero-note">نكهات أصيلة <span>✦</span> مكونات مختارة <span>✦</span> ضيافة من القلب</div></div></div></section>
+      <section class="member-welcome" id="العضوية" aria-label="بطاقة عضوية النخبة"><div class="member-welcome-inner"><div class="member-intro"><span class="eyebrow">مكانكم محفوظ بين أهل النخبة</span><h2>بطاقتكم <span class="gold-text">الذهبية</span></h2><p>احتفظوا ببطاقتكم الرقمية، وقدّموها عند زيارتكم لتبدأ ضيافتكم من أول لحظة.</p><div class="member-meta"><span>عضوية شخصية</span><span>رمز فريد</span><span>ضيافة تليق بكم</span></div></div><div><div class="member-card" id="memberCard" aria-label="بطاقة عضوية النخبة الذهبية"><div class="card-head"><span class="card-brand">مطعم النخبة</span><span class="card-tier">عضوية ذهبية</span></div><div><div class="member-name" id="displayName">اسم العضو</div><div class="member-number" id="displayNumber">رقم العضوية</div></div><div class="card-bottom"><small>ضيافة تليق بكم · منذ ٢٠٢٤</small><div class="qr-box" id="qrBox" aria-label="رمز البطاقة"><span class="qr-placeholder">رمز العضوية</span></div></div></div><button class="save-card" id="saveCard" type="button">↓ &nbsp; حفظ بيانات الكارت</button></div></div></section>
+      <section class="section story" id="حكايتنا"><div class="story-image"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=90" alt="مشويات عربية طازجة على الفحم بتقديم أنيق" loading="lazy"></div><div class="story-copy"><span class="eyebrow">حكايتنا وسر النكهة</span><h2>الأصالة لا تُستعجل.</h2><p>في مطبخ النخبة، تبدأ الحكاية من اختيار القطعة بعناية، وتكتمل بيد طاهٍ يعرف أن السر ليس في الوصفة وحدها، بل في الصبر والاهتمام.</p><p>تتبيلاتنا مستوحاة من مطابخنا العربية، تُحضّر يومياً بمكونات طازجة، ثم تلتقي بنار الفحم الهادئة لتمنح كل لقمة عمقها ورائحتها التي لا تُنسى.</p><div class="story-quote">«كل طبق حكاية صغيرة… وكل ضيف عزيز الحكاية كلها.»</div><div class="stats"><div class="stat"><strong>١٥+</strong><span>عاماً من الخبرة</span></div><div class="stat"><strong>١٠٠٪</strong><span>مكونات طازجة</span></div><div class="stat"><strong>من القلب</strong><span>ضيافة ملكية</span></div></div></div></section>
+      <section class="section menu-section" id="المنيو"><div class="section-head"><span class="eyebrow">من مطبخنا إلى مائدتكم</span><h2>مختارات <span class="gold-text">على ذوقكم</span></h2><p>أطباق تُحضّر عند الطلب، ومذاقات تنتمي إلى ذاكرة المائدة العربية.</p></div><div class="filters" role="group" aria-label="تصفية أصناف المنيو"><button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">الكل</button><button class="filter-btn" type="button" data-filter="grill" aria-pressed="false">المشويات الملكية</button><button class="filter-btn" type="button" data-filter="casserole" aria-pressed="false">طواجن الفخار</button><button class="filter-btn" type="button" data-filter="salad" aria-pressed="false">المقبلات والسلطات</button><button class="filter-btn" type="button" data-filter="dessert" aria-pressed="false">الحلويات والمشروبات</button></div>
         <div class="menu-grid">
-          <article class="menu-card"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="طبق مشويات عربية طازجة" loading="lazy"><span class="price">٤٨٠ ج.م</span></div><div class="menu-copy"><h3>مشويات النخبة</h3><p>تشكيلة مشوية على الفحم، تقدم مع أرز شرقي وصلصة البيت.</p><a class="dish-order" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D8%AE%D8%A8%D8%A9" target="_blank" rel="noopener">اطلبوا هذا الطبق</a></div></article>
-          <article class="menu-card"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="طبق بيتزا طازجة" loading="lazy"><span class="price">٣٢٠ ج.م</span></div><div class="menu-copy"><h3>بيتزا شرقية</h3><p>عجينة مخبوزة طازجة، جبن فاخر ولمسة من بهاراتنا الخاصة.</p><a class="dish-order" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D8%B4%D8%B1%D9%82%D9%8A%D8%A9" target="_blank" rel="noopener">اطلبوا هذا الطبق</a></div></article>
-          <article class="menu-card"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="سلطة خضراء طازجة" loading="lazy"><span class="price">١٨٠ ج.م</span></div><div class="menu-copy"><h3>سلطة الحديقة</h3><p>خضراوات موسمية طازجة مع صلصة الليمون وزيت الزيتون.</p><a class="dish-order" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%B3%D9%84%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D9%82%D8%A9" target="_blank" rel="noopener">اطلبوا هذا الطبق</a></div></article>
-          <article class="menu-card"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85" alt="حساء دافئ يقدم في وعاء" loading="lazy"><span class="price">١٦٠ ج.م</span></div><div class="menu-copy"><h3>حساء اليوم</h3><p>حساء غني ودافئ يُحضّر يومياً من أجود المكونات.</p><a class="dish-order" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D9%8A%D9%88%D9%85" target="_blank" rel="noopener">اطلبوا هذا الطبق</a></div></article>
-          <article class="menu-card"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1551024506-0cc2a3ce0ffa?auto=format&fit=crop&w=900&q=85" alt="حلوى مزينة بالشوكولاتة" loading="lazy"><span class="price">١٩٠ ج.م</span></div><div class="menu-copy"><h3>حلوى السلطان</h3><p>حلوى غنية تُقدّم مع صوص الشوكولاتة ولمسة من الفستق.</p><a class="dish-order" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AD%D9%84%D9%88%D9%89%20%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86" target="_blank" rel="noopener">اطلبوا هذا الطبق</a></div></article>
-          <article class="menu-card"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="قهوة عربية تقدم ساخنة" loading="lazy"><span class="price">٩٥ ج.م</span></div><div class="menu-copy"><h3>قهوة عربية</h3><p>قهوة محمصة بعناية، مع الهيل ورائحة الضيافة الأصيلة.</p><a class="dish-order" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%82%D9%87%D9%88%D8%A9%20%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9" target="_blank" rel="noopener">اطلبوا هذا الطبق</a></div></article>
+          <article class="menu-card" data-category="grill"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="ريش ضأن مشوية على الفحم" loading="lazy"><span class="menu-tag">من نار الفحم</span></div><div class="menu-copy"><h3>ريش ضأن النخبة</h3><p>تتبيلة البيت السرية، تُشوى على الفحم وتُقدّم مع أرز بالخلطة وخضار موسمي.</p><div class="menu-bottom"><span class="price">٦٨٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="ريش ضأن النخبة">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="grill"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="كباب وكفتة مشوية مع الخضار" loading="lazy"><span class="menu-tag">اختيار الشيف</span></div><div class="menu-copy"><h3>مشاوي التاج</h3><p>كباب ضأن وكفتة بلدي وشيش طاووق، مع خبز التنور وصلصة الطحينة.</p><div class="menu-bottom"><span class="price">٧٤٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="مشاوي التاج">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="casserole"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="طاجن لحم بالخضار يقدم ساخناً" loading="lazy"><span class="menu-tag">من الفرن مباشرة</span></div><div class="menu-copy"><h3>طاجن اللحم بالخضار</h3><p>لحم مطهو ببطء مع خضار الموسم وصلصة الطماطم، في طاجن فخار ساخن.</p><div class="menu-bottom"><span class="price">٤٦٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="طاجن اللحم بالخضار">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="casserole"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="طاجن شرقي غني بالتوابل" loading="lazy"><span class="menu-tag">وصفة البيت</span></div><div class="menu-copy"><h3>طاجن الأرز المعمّر</h3><p>أرز مصري وكريمة طازجة ولمسة من السمن البلدي، بوجه ذهبي مقرمش.</p><div class="menu-bottom"><span class="price">٢٩٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="طاجن الأرز المعمّر">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="salad"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" alt="سلطة طازجة بألوان موسمية" loading="lazy"><span class="menu-tag">قطاف اليوم</span></div><div class="menu-copy"><h3>سلطة الحديقة</h3><p>أوراق خضراء طازجة، رمان، جبن أبيض وتتبيلة ليمون وزيت زيتون.</p><div class="menu-bottom"><span class="price">١٨٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="سلطة الحديقة">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="salad"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="مقبلات عربية مشكلة" loading="lazy"><span class="menu-tag">على المشاركة</span></div><div class="menu-copy"><h3>مقبلات شرقية</h3><p>حمص ناعم، متبل باذنجان، محمرة وورق عنب محضّر يدوياً.</p><div class="menu-bottom"><span class="price">٢٤٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="مقبلات شرقية">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="dessert"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="حلوى شرقية مزينة بالمكسرات" loading="lazy"><span class="menu-tag">تحلية المجلس</span></div><div class="menu-copy"><h3>كنافة بالقشطة</h3><p>كنافة ذهبية، قشطة طازجة وقطر خفيف مع فستق حلبي.</p><div class="menu-bottom"><span class="price">١٩٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="كنافة بالقشطة">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="dessert"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="قهوة عربية تقدم في فنجان أنيق" loading="lazy"><span class="menu-tag">ختام الحكاية</span></div><div class="menu-copy"><h3>قهوة النخبة</h3><p>قهوة عربية محمصة على مهل، بالهيل والزعفران، تُقدّم مع التمر.</p><div class="menu-bottom"><span class="price">١٢٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="قهوة النخبة">اطلبوا الصنف <span>←</span></a></div></div></article>
+          <article class="menu-card" data-category="dessert"><div class="menu-photo"><img src="https://images.unsplash.com/photo-1551024506-0cc2a3ce0ffa?auto=format&fit=crop&w=900&q=85" alt="حلوى شرقية صغيرة مع قهوة" loading="lazy"><span class="menu-tag">صنع يومياً</span></div><div class="menu-copy"><h3>لقيمات بالعسل</h3><p>لقيمات مقرمشة من الداخل، مع عسل زهور وسمسم محمص.</p><div class="menu-bottom"><span class="price">١٥٠ <small>جنيه مصري</small></span><a class="dish-order" href="#الحجز" data-dish="لقيمات بالعسل">اطلبوا الصنف <span>←</span></a></div></div></article>
         </div>
       </section>
-
-      <section class="about" id="تواصل"><div class="about-inner"><div><strong>مطعم النخبة — حيث تلتقي الأصالة بالفخامة</strong><p>نسعد بخدمتكم يومياً، ونتطلع إلى استقبالكم على مائدتنا.</p></div><a class="btn btn-gold" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener">تواصلوا للحجز</a></div></section>
+      <section class="gallery" id="الأجواء"><div class="section-head"><span class="eyebrow">تفاصيل تصنع الفرق</span><h2>مساحة للّمة… <span class="gold-text">وللحكايات.</span></h2><p>أجواء صُممت لتجمع الأحبة، من المجلس الهادئ إلى مائدة العائلة.</p></div><div class="gallery-grid"><figure class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85" alt="مائدة فاخرة مضاءة على ضوء الشموع" loading="lazy"><figcaption>مائدة تليق باللحظة</figcaption></figure><figure class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="جلسة مطعم دافئة وأنيقة" loading="lazy"><figcaption>مجلس النخبة</figcaption></figure><figure class="gallery-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85" alt="قاعة مناسبة خاصة بتفاصيل ذهبية" loading="lazy"><figcaption>للمناسبات التي لا تُنسى</figcaption></figure><figure class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1300&q=85" alt="تفاصيل ضيافة أنيقة في مطعم عربي" loading="lazy"><figcaption>ضيافة تبدأ قبل أول لقمة</figcaption></figure></div></section>
+      <section class="reservation-section" id="الحجز"><div class="reservation"><div class="reservation-copy"><span class="eyebrow">ننتظركم على مائدتنا</span><h2>احجزوا مكانكم<br><span class="gold-text">بين أهل النخبة.</span></h2><p>أخبرونا بتفاصيل زيارتكم، وسنرتب لكم جلسة تليق بالمناسبة. سيُفتح واتساب برسالة جاهزة لتأكيد الحجز.</p><div class="reservation-note">للمناسبات الخاصة والحجوزات الكبيرة، يسعدنا التواصل معكم مباشرة.</div></div><form class="booking-form" id="bookingForm"><div class="form-field"><label for="bookingName">الاسم</label><input id="bookingName" name="name" type="text" placeholder="اسم صاحب الحجز" required></div><div class="form-field"><label for="bookingPhone">رقم للتواصل</label><input id="bookingPhone" name="phone" type="tel" placeholder="رقم الهاتف" required></div><div class="form-field"><label for="bookingType">نوع الجلسة</label><select id="bookingType" name="type"><option>جلسة عائلات</option><option>جلسة شباب</option><option>جلسة VIP</option><option>مناسبة خاصة</option></select></div><div class="form-field"><label for="bookingGuests">عدد الأفراد</label><select id="bookingGuests" name="guests"><option>شخصان</option><option>٣ أفراد</option><option>٤ أفراد</option><option>٥ أفراد</option><option>٦ أفراد</option><option>أكثر من ٦ أفراد</option></select></div><div class="form-field"><label for="bookingDate">التاريخ</label><input id="bookingDate" name="date" type="date" required></div><div class="form-field"><label for="bookingTime">الوقت</label><input id="bookingTime" name="time" type="time" required></div><div class="form-field full"><label for="bookingNotes">ملاحظات أو صنف ترغبون به</label><input id="bookingNotes" name="notes" type="text" placeholder="اختياري"></div><div class="full"><button class="btn-gold" type="submit">أرسلوا طلب الحجز عبر واتساب&nbsp; ←</button></div></form></div></section>
+      <section class="section" id="آراء-الضيوف"><div class="section-head"><span class="eyebrow">كلمات نعتز بها</span><h2>أجمل ما في الحكاية… <span class="gold-text">أنتم.</span></h2><p>لحظات جميلة شاركنا ضيوفنا إياها.</p></div><div class="reviews-grid"><article class="review"><div class="stars" aria-label="خمس نجوم">★★★★★</div><blockquote>«الطعم أعادني لمذاق البيت، والاهتمام بالتفاصيل جعل الأمسية مختلفة تماماً.»</blockquote><cite>— ضيفة من ضيوف النخبة</cite></article><article class="review"><div class="stars" aria-label="خمس نجوم">★★★★★</div><blockquote>«المشاوي ممتازة، والأجواء هادئة ومناسبة للعائلة. سنعود بالتأكيد.»</blockquote><cite>— ضيف من ضيوف النخبة</cite></article><article class="review"><div class="stars" aria-label="خمس نجوم">★★★★★</div><blockquote>«حجز المناسبة كان سهلاً، والاستقبال كان أرقى مما توقعنا. شكراً لفريق النخبة.»</blockquote><cite>— ضيف من ضيوف النخبة</cite></article></div></section>
+      <section class="location" id="الموقع"><div class="location-inner"><div><span class="eyebrow">زيارتكم تسعدنا</span><h2>مطعم النخبة — القاهرة</h2><p>القاهرة، جمهورية مصر العربية · يُرجى التواصل لتأكيد العنوان والحجز.</p><p><strong class="gold-text">يومياً:</strong> ١:٠٠ ظهراً – ١:٠٠ بعد منتصف الليل</p></div><div class="location-actions"><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=restaurant+Cairo+Egypt" target="_blank" rel="noopener noreferrer">افتحوا الموقع على خرائط جوجل ↗</a><a class="btn btn-outline" href="tel:+201000000000">اتصلوا بنا</a></div></div></section>
     </main>
-    <footer>© <span id="year"></span> مطعم النخبة. جميع الحقوق محفوظة.</footer>
-    <aside class="floating-bar" aria-label="تواصل وحجز سريع">
-      <a class="whatsapp" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener" aria-label="حجز واتساب سريع">حجز واتساب سريع</a>
-      <a class="call" href="tel:+201000000000" aria-label="اتصال هاتفي مباشر">اتصال مباشر</a>
-    </aside>
+    <footer class="site-footer"><div class="footer-brand">مطعم النخبة</div><div>حيث تلتقي أصالة المذاق بفخامة الضيافة</div><div>© <span id="year"></span> مطعم النخبة. جميع الحقوق محفوظة.</div></footer>
+    <aside class="floating-bar" aria-label="تواصل وحجز سريع"><a class="whatsapp" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%86%D8%AE%D8%A8%D8%A9" target="_blank" rel="noopener noreferrer">واتساب · احجزوا الآن</a><a class="call" href="tel:+201000000000" aria-label="اتصال هاتفي مباشر">اتصال مباشر</a></aside>
   </div>
-
   <script>
-    (() => {
-      const welcome = document.getElementById('welcome-screen');
-      const pullControl = document.getElementById('pullControl');
-      const pullCord = document.getElementById('pullCord');
-      const cordKnob = document.getElementById('cordKnob');
-      const formWrap = document.getElementById('welcomeFormWrap');
-      const welcomeForm = document.getElementById('welcomeForm');
-      const welcomeName = document.getElementById('welcomeName');
-      const welcomePhone = document.getElementById('welcomePhone');
-      const mainContent = document.getElementById('main-content');
-      let lit = false;
-      let dragging = false;
-      let startY = 0;
-      const baseY = 235;
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      function makeMemberCode() {
-        const bytes = new Uint8Array(5);
-        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
-        else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
-        return 'NK-' + Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('').toUpperCase();
-      }
-
-      function createQrImage(code) {
-        const image = document.createElement('img');
-        image.alt = 'رمز الاستجابة السريعة لرقم العضوية ' + code;
-        image.width = 76;
-        image.height = 76;
-        image.src = 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=' + encodeURIComponent(code);
-        image.onerror = () => {
-          const box = document.getElementById('qrBox');
-          box.replaceChildren();
-          const fallback = document.createElement('span');
-          fallback.className = 'qr-placeholder';
-          fallback.textContent = 'تعذر تحميل الرمز؛ احتفظوا برقم العضوية';
-          box.appendChild(fallback);
-        };
-        return image;
-      }
-
-      function lightLamp() {
-        if (lit) return;
-        lit = true;
-        welcome.classList.add('is-lit');
-        pullControl.classList.remove('is-pulling');
-        pullControl.setAttribute('aria-label', 'تمت إضاءة المكان. أدخلوا بياناتكم لاستخراج بطاقة العضوية');
-        pullCord.style.transition = 'y2 .48s cubic-bezier(.18,.8,.25,1.2)';
-        cordKnob.style.transition = 'cy .48s cubic-bezier(.18,.8,.25,1.2)';
-        pullCord.setAttribute('y2', String(baseY - 9));
-        cordKnob.setAttribute('cy', String(baseY));
-        window.setTimeout(() => {
-          formWrap.setAttribute('aria-hidden', 'false');
-          welcomeName.focus({ preventScroll: true });
-        }, 420);
-      }
-
-      pullControl.addEventListener('pointerdown', event => {
-        if (lit) return;
-        event.preventDefault();
-        dragging = true;
-        startY = event.clientY;
-        pullControl.classList.add('is-pulling');
-        pullControl.setPointerCapture(event.pointerId);
-      });
-      pullControl.addEventListener('pointermove', event => {
-        if (!dragging || lit) return;
-        const scale = 400 / Math.max(1, pullControl.ownerSVGElement.getBoundingClientRect().height);
-        const distance = Math.max(0, Math.min(92, (event.clientY - startY) * scale));
-        pullCord.setAttribute('y2', String(baseY - 9 + distance));
-        cordKnob.setAttribute('cy', String(baseY + distance));
-      });
-      pullControl.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; lightLamp(); });
-      pullControl.addEventListener('pointercancel', () => { if (!dragging) return; dragging = false; lightLamp(); });
-      pullControl.addEventListener('keydown', event => {
-        if (!lit && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown')) {
-          event.preventDefault();
-          lightLamp();
-        }
-      });
-      pullControl.addEventListener('click', event => {
-        if (!lit && event.detail === 0) lightLamp();
-      });
-
-      welcomeForm.addEventListener('submit', event => {
-        event.preventDefault();
-        if (!welcomeForm.reportValidity()) return;
-        const name = welcomeName.value.trim();
-        const phone = welcomePhone.value.trim();
-        if (!name || !phone) return;
-
-        const memberCode = makeMemberCode();
-        document.getElementById('displayName').textContent = name;
-        document.getElementById('displayNumber').textContent = 'رقم العضوية: ' + memberCode;
-        const qrBox = document.getElementById('qrBox');
-        qrBox.replaceChildren(createQrImage(memberCode));
-        document.getElementById('welcomeStatus').textContent = 'تم إنشاء بطاقة عضويتكم بنجاح.';
-
-        welcome.classList.add('is-leaving');
-        document.body.classList.remove('welcome-open');
-        mainContent.removeAttribute('aria-hidden');
-        mainContent.inert = false;
-        mainContent.classList.add('is-visible');
-        window.setTimeout(() => {
-          welcome.hidden = true;
-          document.getElementById('العضوية').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 680);
-      });
+    (()=>{
+      const welcome=document.getElementById('welcome-screen'),pullControl=document.getElementById('pullControl'),pullCord=document.getElementById('pullCord'),cordKnob=document.getElementById('cordKnob'),formWrap=document.getElementById('welcomeFormWrap'),welcomeForm=document.getElementById('welcomeForm'),welcomeName=document.getElementById('welcomeName'),mainContent=document.getElementById('main-content');
+      const whatsappNumber='201000000000';let lit=false,dragging=false,startY=0;const baseY=235;document.getElementById('year').textContent=new Date().getFullYear();
+      function makeMemberCode(){const bytes=new Uint8Array(5);if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);return'NK-'+Array.from(bytes,value=>value.toString(16).padStart(2,'0')).join('').toUpperCase()}
+      function createQrImage(code){const image=document.createElement('img');image.alt='رمز الاستجابة السريعة لرقم العضوية '+code;image.width=76;image.height=76;image.src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data='+encodeURIComponent(code);image.onerror=()=>{const box=document.getElementById('qrBox'),fallback=document.createElement('span');box.replaceChildren();fallback.className='qr-placeholder';fallback.textContent='احتفظوا برقم العضوية';box.appendChild(fallback)};return image}
+      function lightLamp(){if(lit)return;lit=true;welcome.classList.add('is-lit');pullControl.classList.remove('is-pulling');pullControl.setAttribute('aria-label','تمت إضاءة المكان. أدخلوا بياناتكم');pullCord.style.transition='y2 .48s cubic-bezier(.18,.8,.25,1.2)';cordKnob.style.transition='cy .48s cubic-bezier(.18,.8,.25,1.2)';pullCord.setAttribute('y2',String(baseY-9));cordKnob.setAttribute('cy',String(baseY));window.setTimeout(()=>{formWrap.setAttribute('aria-hidden','false');welcomeName.focus({preventScroll:true})},420)}
+      pullControl.addEventListener('pointerdown',event=>{if(lit)return;event.preventDefault();dragging=true;startY=event.clientY;pullControl.classList.add('is-pulling');pullControl.setPointerCapture(event.pointerId)});
+      pullControl.addEventListener('pointermove',event=>{if(!dragging||lit)return;const scale=400/Math.max(1,pullControl.ownerSVGElement.getBoundingClientRect().height),distance=Math.max(0,Math.min(92,(event.clientY-startY)*scale));pullCord.setAttribute('y2',String(baseY-9+distance));cordKnob.setAttribute('cy',String(baseY+distance))});
+      pullControl.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;lightLamp()});pullControl.addEventListener('pointercancel',()=>{if(!dragging)return;dragging=false;lightLamp()});pullControl.addEventListener('keydown',event=>{if(!lit&&['Enter',' ','ArrowDown'].includes(event.key)){event.preventDefault();lightLamp()}});pullControl.addEventListener('click',event=>{if(!lit&&event.detail===0)lightLamp()});
+      welcomeForm.addEventListener('submit',event=>{event.preventDefault();if(!welcomeForm.reportValidity())return;const name=welcomeName.value.trim(),phone=document.getElementById('welcomePhone').value.trim();if(!name||!phone)return;const code=makeMemberCode();document.getElementById('displayName').textContent=name;document.getElementById('displayNumber').textContent='رقم العضوية: '+code;document.getElementById('qrBox').replaceChildren(createQrImage(code));welcome.dataset.memberCode=code;welcome.dataset.memberPhone=phone;document.getElementById('welcomeStatus').textContent='تم إنشاء بطاقة عضويتكم بنجاح.';welcome.classList.add('is-leaving');document.body.classList.remove('welcome-open');mainContent.removeAttribute('aria-hidden');mainContent.inert=false;mainContent.classList.add('is-visible');window.setTimeout(()=>{welcome.hidden=true;document.getElementById('العضوية').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},700)});
+      document.querySelectorAll('.filter-btn').forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.filter;document.querySelectorAll('.filter-btn').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});document.querySelectorAll('.menu-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter})}));
+      document.querySelectorAll('.dish-order').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const dish=link.dataset.dish;const text='مرحباً، أرغب في طلب / حجز صنف: '+dish+' من مطعم النخبة.';window.open('https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')}));
+      document.getElementById('bookingForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const data=new FormData(form),date=data.get('date'),time=data.get('time');const message=['مرحباً، أرغب في حجز طاولة في مطعم النخبة.','الاسم: '+data.get('name'),'رقم التواصل: '+data.get('phone'),'نوع الجلسة: '+data.get('type'),'عدد الأفراد: '+data.get('guests'),'التاريخ: '+date,'الوقت: '+time,data.get('notes')?'ملاحظات: '+data.get('notes'):null].filter(Boolean).join('\n');window.open('https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')});
+      document.getElementById('saveCard').addEventListener('click',()=>{const code=welcome.dataset.memberCode||'',phone=welcome.dataset.memberPhone||'',name=document.getElementById('displayName').textContent;const content=['بطاقة عضوية مطعم النخبة','الاسم: '+name,'رقم العضوية: '+(code||'يُنشأ بعد التسجيل'),phone?'رقم الواتساب: '+phone:'','ضيافة تليق بكم'].filter(Boolean).join('\n');const blob=new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='بطاقة-عضوية-النخبة.txt';document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(url)});
     })();
   </script>
 </body>
